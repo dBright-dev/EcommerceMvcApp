@@ -1,0 +1,20 @@
+﻿@model EcommerceMvcApp.Models.CartViewModel
+<h2>Your Cart</h2>
+@if (!Model.Items.Any())
+{
+    <p>Cart is empty.</p>
+}
+else
+{
+    <table class="table">
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Product.Name (x@item.Quantity)</td>
+                <td>@item.TotalPrice.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</td>
+            </tr>
+        }
+    </table>
+    <h3>Total: @Model.GrandTotal.ToString("C", new System.Globalization.CultureInfo("en-ZA"))</h3>
+    <a asp-action="Checkout" class="btn btn-warning">Place Order</a>
+}
